@@ -1,0 +1,24 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  * {
+    @apply border-hover-bg;
+  }
+
+  html,
+  body {
+    @apply bg-deep-navy text-text-primary antialiased;
+  }
+}
+
+@layer components {
+  .terminal-card {
+    @apply rounded-lg border border-hover-bg bg-card-bg shadow-terminal;
+  }
+}
