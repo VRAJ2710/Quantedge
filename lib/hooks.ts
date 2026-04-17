@@ -11,6 +11,7 @@ export function useQuote(symbol: string) {
     queryFn: () =>
       apiClient<MarketQuote>(`${API_ENDPOINTS.marketQuote}/${encodeURIComponent(symbol)}`),
     enabled: Boolean(symbol),
+    staleTime: 60_000,
     refetchInterval: 30_000,
   });
 }
@@ -23,7 +24,7 @@ export function useHistorical(symbol: string, period: string) {
         `${API_ENDPOINTS.marketHistorical}/${encodeURIComponent(symbol)}?period=${period}&interval=1h`,
       ),
     enabled: Boolean(symbol),
-    staleTime: 60_000,
+    staleTime: 300_000,
   });
 }
 
